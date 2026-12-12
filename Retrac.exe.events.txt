@@ -1,0 +1,12 @@
+game:starting
+gu:m36
+i:pxi
+launcher_update:changed
+service:event
+service:status
+session:changed
+settings:changed
+socket:message
+socket:status
+to:h7
+tray:play
