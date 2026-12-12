@@ -13,8 +13,6 @@
  
 ---
  
-> 📖 **Start here:** [`REPORT.md`](REPORT.md) is the full write-up. This README is the map.
- 
 A full static reverse-engineering pass over every Retrac-authored component found on this machine: the launcher, its privileged service, the uninstaller, the embedded web UI, the game/update CDN manifests, and the older Tauri-based launcher it replaced.
  
 ---
@@ -37,7 +35,6 @@ A full static reverse-engineering pass over every Retrac-authored component foun
 ```
 retrac-decompiled/
 ├─ README.md                     ← you are here
-├─ REPORT.md                     ← 🧠 full analysis (architecture, protocol, flows, security)
 │
 ├─ Retrac.decompiled.c           🖥️  launcher — 15,782 functions (20.8 MB)
 ├─ RetracService.decompiled.c    ⚙️  service  — 10,290 functions (15.6 MB)
@@ -81,16 +78,11 @@ retrac-decompiled/
  
 ## 📚 Reading order
  
-1. 🧠 **[`REPORT.md`](REPORT.md)** — the authoritative analysis
-   - §1–3 overview & architecture
-   - §4 launcher (WebView2, bridge, endpoints, session, socket, update)
-   - §5 service (pipe protocol, error codes, `prepare_game_folder`, update swap, Alea, legacy removal)
-   - §6 uninstaller · §7 CDN/manifest/chunks · §8 legacy 3.0.13 · §9 frontend · §10 artifact index · §11 security notes
-2. 🔌 **`Retrac.exe.commands.txt` / `.events.txt`** — the full UI↔native surface
-3. ⚙️ **`RetracService.decompiled.c`** — start at the dispatcher `FUN_1400cab80`, descriptor table at RVA `0x295ff0`
-4. 🖥️ **`Retrac.decompiled.c`** — search `LauncherWindow::`, `RegisterCommands`, `HandleWebMessage`
-5. 🎨 **`frontend/assets/index-BqDy8G9S.pretty.js`** — SPA logic & route table
-6. 📡 **`bootstrap.js`** — the tiny transport everything else rides on
+1. 🔌 **`Retrac.exe.commands.txt` / `.events.txt`** — the full UI↔native surface
+2. ⚙️ **`RetracService.decompiled.c`** — start at the dispatcher `FUN_1400cab80`, descriptor table at RVA `0x295ff0`
+3. 🖥️ **`Retrac.decompiled.c`** — search `LauncherWindow::`, `RegisterCommands`, `HandleWebMessage`
+4. 🎨 **`frontend/assets/index-BqDy8G9S.pretty.js`** — SPA logic & route table
+5. 📡 **`bootstrap.js`** — the tiny transport everything else rides on
  
 ---
  
